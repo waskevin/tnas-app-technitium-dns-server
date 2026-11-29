@@ -4,3 +4,8 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      DNS_SERVER_DOMAIN: technitium-dns
+    ports:
+      - "10020:5380"
+    volumes:
+      - ./dns:/etc/dns

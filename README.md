@@ -1,6 +1,6 @@
 # Technitium DNS Server for TerraMaster TOS
 
-TOS 应用仓库说明：Technitium DNS Server 的容器化部署与应用中心打包准备。
+TOS 应用仓库说明：Technitium DNS Server 的权威/递归 DNS 服务、Web 控制台和配置持久化部署准备。
 
 ## 应用简介
 
@@ -9,6 +9,7 @@ Technitium DNS Server 是一个可在自有 NAS 上运行的容器应用。
 - 上游项目：https://technitium.com/dns/
 - Docker 镜像：technitium/dns-server:15.6.2
 - 项目仓库：https://github.com/waskevin/tnas-app-technitium-dns-server
+- 官方 Docker Compose：https://github.com/TechnitiumSoftware/DnsServer/blob/master/docker-compose.yml
 
 ## 双架构支持
 
@@ -25,7 +26,7 @@ Technitium DNS Server 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name technitium-dns-server --restart unless-stopped -e TZ=Asia/Shanghai technitium/dns-server:15.6.2
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+TOS Web 控制台入口为宿主 `10020` → 容器 `5380`，配置和区域数据持久化到 `./dns`。本包不占用宿主 53 端口，避免与 NAS DNS 服务冲突；如需提供网络级 DNS，请由用户另行配置 DNS 端口和网络策略。
 
 ## 配置与数据
 
