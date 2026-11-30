@@ -46,7 +46,6 @@ TOS Web 控制台入口为宿主 `10020` → 容器 `5380`，配置和区域数�
 - 上游：https://technitium.com/dns/
 - 镜像：https://hub.docker.com/r/technitium/dns-server
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
